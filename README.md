@@ -58,3 +58,5 @@ docker compose run --rm flisk flisk project --check
 ---
 
 ⭐ **Using Flisk?** [Star flisk](https://github.com/flisk-sh/flisk) so other developers can find it.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and verification.
