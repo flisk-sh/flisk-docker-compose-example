@@ -4,7 +4,14 @@ RUN apt-get update \
   && apt-get install -y --no-install-recommends ca-certificates curl nodejs sudo unzip git \
   && rm -rf /var/lib/apt/lists/*
 
-RUN curl -fsSL https://flisk.sh/install.sh | sh
+# Fetch the installer from its canonical source and fail if the download fails.
+RUN curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 --max-time 60 \
+    https://raw.githubusercontent.com/flisk-sh/flisk-sh.github.io/11dd63059ef7be861320d45a2f50aafeade66c9c/install.sh \
+    -o /tmp/install-flisk.sh \
+  && echo '9692a2348495e02ec5a4ba35b370a9aeb90c7515cee34ad462b6164f16eb27b8  /tmp/install-flisk.sh' | sha256sum -c - \
+  && sh /tmp/install-flisk.sh \
+  && rm /tmp/install-flisk.sh \
+  && flisk --version
 
 # Flisk 1.4+ needs Bun 1.2+ on PATH for `flisk project`.
 RUN curl -fsSL https://bun.sh/install | BUN_INSTALL=/usr/local bash
