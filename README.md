@@ -16,28 +16,21 @@ The working directory is mounted into the container at `/workspace`, so generate
 
 ## Add a dependency
 
-Flisk/Tilt reads service boot order from `internalDependencies` in `service.json`.
+Complete the Quick start first. It creates the API and database resources in the mounted workspace.
+Flisk uses the API manifest's `dependsOn` list to include the database when the API is selected.
 
 ```sh
-docker compose run --rm -T flisk sh -lc 'node -e "
-const fs = require(\"fs\");
-const file = \"services/pre-alpha/api/service.json\";
-const service = JSON.parse(fs.readFileSync(file, \"utf8\"));
-service.internalDependencies = [\"database\"];
-fs.writeFileSync(file, JSON.stringify(service, null, 2) + \"\\n\");
-"'
-
+docker compose run --rm -T flisk node scripts/add-api-dependency.mjs
 docker compose run --rm flisk flisk project --check
+docker compose run --rm -T flisk flisk up --only api --dry-run --json
 ```
 
-The important bit in `services/pre-alpha/api/service.json`:
+The script adds `database` to `services/pre-alpha/api/service.json` and keeps any existing dependencies. The dry run lists `database` in
+`data.declaredDependencies`; it never starts either resource.
 
 ```json
 {
-  "name": "api",
-  "type": "backend",
-  "stack": "pre-alpha",
-  "internalDependencies": ["database"]
+  "dependsOn": ["database"]
 }
 ```
 
