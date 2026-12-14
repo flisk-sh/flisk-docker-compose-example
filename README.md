@@ -1,6 +1,6 @@
 # Flisk Docker Compose example
 
-Run [Flisk CLI](https://github.com/flisk-sh/flisk) from Docker Compose without installing the binary on your host.
+Run [Flisk CLI](https://github.com/flisk-sh/flisk-cli) from Docker Compose without installing the binary on your host.
 
 ## Quick start
 
@@ -57,6 +57,6 @@ docker compose run --rm flisk flisk project --check
 
 ---
 
-⭐ **Using Flisk?** [Star flisk](https://github.com/flisk-sh/flisk) so other developers can find it.
+⭐ **Using Flisk?** [Star flisk](https://github.com/flisk-sh/flisk-cli) so other developers can find it.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and verification.
