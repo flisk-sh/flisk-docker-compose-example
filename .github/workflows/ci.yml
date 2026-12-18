@@ -55,3 +55,15 @@ jobs:
           docker compose run --rm -T flisk flisk resource api --type backend --stack pre-alpha --path services/pre-alpha/api --yes
       - name: Verify generated project configuration
         run: docker compose run --rm flisk flisk project --check
+      - name: Verify the documented dependency in a dry run
+        shell: bash
+        run: |
+          docker compose run --rm -T flisk node scripts/add-api-dependency.mjs
+          docker compose run --rm -T flisk flisk up --only api --dry-run --json |
+            node --input-type=module -e '
+              import { readFileSync } from "node:fs";
+              const { data } = JSON.parse(readFileSync(0, "utf8"));
+              if (!data?.services?.includes("database") || !data.declaredDependencies?.includes("database")) {
+                throw new Error("The API plan must include its database dependency");
+              }
+            '
