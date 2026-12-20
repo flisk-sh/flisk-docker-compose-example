@@ -28,7 +28,7 @@ jobs:
           node --test --test-concurrency=1 scripts/check-readme.test.mjs
           node scripts/check-readme.mjs
       - name: Install Tilt
-        run: curl -fsSL https://raw.githubusercontent.com/tilt-dev/tilt/master/scripts/install.sh | bash
+        run: curl --proto =https -fsSL https://raw.githubusercontent.com/tilt-dev/tilt/master/scripts/install.sh | bash
       - name: Install Flisk
         run: npm install --global @flisk-sh/flisk@latest
       - name: Run flisk doctor
