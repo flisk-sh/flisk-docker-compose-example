@@ -14,7 +14,8 @@ RUN curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 --max-time 60 \
   && flisk --version
 
 # Flisk 1.4+ needs Bun 1.2+ on PATH for `flisk project`.
-RUN curl --proto =https -fsSL https://bun.sh/install | BUN_INSTALL=/usr/local bash
+COPY --from=oven/bun:1.4.4@sha256:1d22548f177f4ff38e0c15baa3c2c46c6c2060ba2d1bc573bb4720b407548f1d /usr/local/bin/bun /usr/local/bin/bun
+RUN ln -s /usr/local/bin/bun /usr/local/bin/bunx
 
 WORKDIR /workspace
 
